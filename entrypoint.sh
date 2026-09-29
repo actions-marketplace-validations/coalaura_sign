@@ -21,8 +21,8 @@ resolve_file() {
     realpath "$path"
 }
 
-if [[ ! "$INPUT_BUILDER_VERSION" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then
-    error "invalid builder version: $INPUT_BUILDER_VERSION"
+if [[ ! "$INPUT_VERSION" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then
+    error "invalid builder version: $INPUT_VERSION"
 fi
 
 if [[ -n "$INPUT_KEY" && -n "$INPUT_KEY_FILE" ]]; then
@@ -60,7 +60,7 @@ fi
 
 chmod 600 "$key_path"
 
-image="coalaura/builder:$INPUT_BUILDER_VERSION"
+image="coalaura/builder:$INPUT_VERSION"
 
 arguments=(
     sign
